@@ -1,0 +1,30 @@
+{
+  "name": "VeriVoice — Check it before you share it",
+  "short_name": "VeriVoice",
+  "description": "Check forwarded messages, voice notes and screenshots in English, Kiswahili and Sheng. Honest verdicts with real sources.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FBF6EA",
+  "theme_color": "#5A1A2E",
+  "lang": "en",
+  "categories": ["education", "news", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check a message",
+      "short_name": "Check",
+      "url": "./index.html#check"
+    },
+    {
+      "name": "History",
+      "short_name": "History",
+      "url": "./index.html#history"
+    }
+  ]
+}

@@ -2,47 +2,73 @@
 
 **Verify. Understand. Act.** — a multilingual civic information assistant for Kenya.
 
-> In Kenya, the information people act on arrives as voice notes and forwarded messages — in Sheng, Kiswahili, and English. VeriVoice lets anyone check it before they share it.
+**Live:** https://angelcoder87.github.io/Verivoice/
 
-**Core loop:** Receive → Understand → Verify → Explain → Share
+Send a message exactly as you received it, by text, voice or screenshot, in English,
+Kiswahili or Sheng. VeriVoice checks the claims against live public sources and returns
+one of four honest verdicts, with the evidence behind it.
 
-Submit information exactly as you received it — **voice note or text** — and VeriVoice transcribes it, researches the main claims against live sources, and returns a plain-language verdict with sources, a confidence level, honest unknowns, and clear next steps you can act on. A shareable summary goes straight back to the group chat the message came from.
+## What is real in this build
 
-> **PoC scope:** the live demo (this repo: `index.html` + `styles.css` + `app.js`, deployed below) runs the full interface — voice, text and screenshot inputs, EN/SW/SH languages, safety routing, and share-back — with a curated demo evidence base. A production build replaces that base with live AI reconciliation against named sources.
+| Part | Status |
+| --- | --- |
+| Verdicts | **Real.** Gemini weighs the claim against evidence retrieved live from Wikipedia (English and Kiswahili) |
+| Sources | **Real links.** Every citation is verified against a source the backend actually retrieved, so the app cannot show an invented link |
+| Voice input | Browser speech recognition (Chrome, Edge), English or Kiswahili |
+| Screenshot input | The image is read and checked by the model |
+| History | Saved on the device only, nothing uploaded |
+| Offline | The app shell is cached by a service worker; checking needs a connection |
 
-**Repo structure:** the app itself is at the root (`index.html`, `styles.css`, `app.js` — vanilla JS, no build step, deploys as-is to GitHub Pages); `docs/` holds the pitch deck and written summary.
+### Honesty rules built into the prompt
 
-## Design principle
+1. No invented sources, dates, statistics or quotes.
+2. If the evidence does not settle the claim, the verdict must be **Unverified**.
+3. **False** requires contradicting evidence; **Misleading** means partly true but distorted.
+4. Confidence reflects evidence strength; with no relevant evidence it stays below 40.
+5. No medical, legal or safety advice beyond pointing to the official source.
 
-**An assistant** VeriVoice summarises evidence with sources and confidence levels. When evidence is thin, it says "Unverified" in plain words — *Hakuna ushahidi wa kutosha* — instead of guessing. Trust is built by showing your work.
+## Structure
 
-## Built for real conditions
+```
+index.html            app shell (single page, hash routing)
+css/app.css           design system: bordeaux #5A1A2E, cream #FBF6EA, green #1E5C41
+js/i18n.js            interface strings in English, Kiswahili and Sheng
+js/app.js             check flow, voice, screenshots, results, history, install
+manifest.webmanifest  installable app metadata
+sw.js                 offline app shell
+icons/                app icons
+docs/                 pitch deck and written summary
+```
 
-- **Voice-first input** — no typing required
-- **English & Kiswahili**, Sheng tolerated generously
-- **Low bandwidth**: lightweight, no-framework web app; text-first responses
-- **Privacy**: no account needed; recordings used for transcription only, not retained
-- **Local relevance**: next steps reference real Kenyan institutions, portals and hotlines
-- **Safety**: claims touching violence or public health route to established support pathways
+The verification service is a Base44 backend function (`functions/verivoiceVerify.ts` in
+the agent workspace). It holds the Gemini key server-side; the browser never sees it.
+Endpoint used by the app:
 
-## How it works
+```
+POST https://api.base44.app/api/apps/6a872ce7d269aa1bfda8a409/functions/verivoiceVerify
+{ "text": "...", "lang": "en" | "sw" | "sh" }
+```
 
-**Input → Transcription → Claim Extraction → Evidence Matching → Verdict → Bilingual Explanation → Share-back**
+## Install as an app
 
-The demo ships with five evidence-backed scenarios: a school-fee rumour (disputed), a county bursary claim (misleading), a fake tender notice (disputed), the 2027 general-election date (supported — sourced to the Constitution and IEBC), and a fake voter-registration SMS (disputed — election-fraud pattern). Anything that doesn't match a scenario returns an honest **Unverified** — *Hakuna ushahidi wa kutosha* — instead of a guess. Claims touching violence, public health or elections route to established Kenyan support pathways first.
+Open the live link in Chrome or Safari and choose **Add to Home Screen** (or the
+**Install app** button in the footer). It runs full screen with its own icon, and works
+like a native app. An Android APK is built by the GitHub Actions workflow in
+`.github/workflows/android.yml` (see below).
 
-## Try it
+## Deploy
 
-1. Open https://angelcoder87.github.io/Verivoice/ on your phone or a phone-width browser.
-2. Tap a **Try:** button (school-fee rumour, bursary claim, tender notice, election date, or fake voter-registration SMS) — or speak, type, or drop a screenshot of any forwarded message.
-3. Verdict cards appear one by one: each claim gets a verdict (Supported / Disputed / Misleading / Unverified), its sources, a confidence level, what we *do not* know, and next steps referencing real Kenyan institutions and hotlines.
-4. Toggle EN/SW/SH for the interface and explanation language, then copy the summary card back into the group chat.
+The site is plain HTML, CSS and JS with no build step. Any static host works:
 
-## Links
+- **GitHub Pages:** push to `main`, the site deploys automatically.
+- **Netlify / Vercel / Cloudflare Pages:** point at the repo, no build command.
 
-- **Live demo:** https://angelcoder87.github.io/Verivoice/
-- **The code:** [`index.html`](index.html) · [`styles.css`](styles.css) · [`app.js`](app.js)
+## Languages
 
----
+English (EN), Kiswahili (SW) and Sheng (SH). The interface and the verdicts are written
+in the language you choose. Sheng answers are deliberately informal, because that is how
+the messages arrive.
 
-*Built for the OSF × Andela Hackathon 2026 — Stability & Social Cohesion / Transparency & Accountability (cross-track). Inspired by OSF's Transformative Peace in Africa: Shifting Power to Communities.*
+## Licence
+
+See `LICENSE`.

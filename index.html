@@ -2,103 +2,247 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VeriVoice — Verify. Understand. Act. A browser-based civic information verification proof of concept.">
-  <title>VeriVoice — Verify. Understand. Act.</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VeriVoice — Check it before you share it</title>
+  <meta name="description" content="VeriVoice checks the messages you receive in English, Kiswahili and Sheng, and gives you an honest verdict with real sources.">
+  <meta name="theme-color" content="#5A1A2E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">
-      <div class="brand-mark">🔎</div>
-      <div>
-        <div class="brand-name">VeriVoice</div>
-        <div class="tagline" data-i18n="tagline">check it before you share it.</div>
-      </div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#check" aria-label="VeriVoice home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="14" cy="14" r="9"/><path d="M21 21l6 6"/>
+        </svg>
+      </span>
+      <span class="brand-name">VeriVoice<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#check" data-view-link="check" class="is-active">Check</a>
+      <a href="#history" data-view-link="history">History</a>
+      <a href="#how" data-view-link="how">How it works</a>
+      <a href="#about" data-view-link="about">About</a>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="sw">SW</button>
+      <button type="button" class="lang-btn" data-lang="sh">SH</button>
     </div>
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button class="lang-btn active" data-lang="en">EN</button>
-      <button class="lang-btn" data-lang="sw">SW</button>
-      <button class="lang-btn" data-lang="sh">SH</button>
-    </div>
-  </header>
+  </div>
+</header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="eyebrow">Verify. Understand. Act.</span>
-      <h1 data-i18n="heroTitle">Check it before you share it.</h1>
-      <p data-i18n="heroText">Send information exactly as you received it — a voice note, typed text, or screenshot. VeriVoice checks the claim and gives you an honest verdict, evidence, and practical next steps.</p>
-    </section>
+<main id="main">
 
-    <section class="how-card card">
-      <div class="section-icon">①</div>
-      <div>
-        <h2 data-i18n="howTitle">How to use</h2>
-        <p data-i18n="howText">Keep the message exactly as received. Choose Voice, Text, or Screenshot, then tap “Check this information.”</p>
-      </div>
-    </section>
+  <!-- ============ CHECK ============ -->
+  <section class="view is-active" id="view-check">
 
-    <section class="input-card card">
-      <div class="tabs" role="tablist" aria-label="Input type">
-        <button class="tab active" data-tab="voice" role="tab" aria-selected="true" data-i18n="tabVoice">🎙 Voice</button>
-        <button class="tab" data-tab="text" role="tab" aria-selected="false" data-i18n="tabText">⌨ Text</button>
-        <button class="tab" data-tab="screenshot" role="tab" aria-selected="false" data-i18n="tabScreenshot">🖼 Screenshot</button>
-      </div>
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">Verify. Understand. Act.</span>
+        <h1 class="hero-title" data-i18n-words="heroTitle">Check it before you share it.</h1>
+        <p class="hero-sub" data-i18n="heroSub">Send a message exactly as you received it. VeriVoice reads it, checks it against real sources, and tells you the truth in plain language.</p>
 
-      <div class="tab-panel active" id="voice-panel">
-        <button id="recordBtn" class="record-btn" type="button">🎙 <span data-i18n="startListening">Start live transcription</span></button>
-        <div id="speechNotice" class="notice" hidden></div>
-        <div id="voiceTranscript" class="transcript" aria-live="polite" data-placeholder-key="voicePlaceholder"></div>
-        <p class="microcopy" data-i18n="voiceHelp">Works best in Chrome. Your browser’s speech recognition turns your voice into text in this browser.</p>
-      </div>
-
-      <div class="tab-panel" id="text-panel">
-        <label class="sr-only" for="textInput" data-i18n="textLabel">Information to check</label>
-        <textarea id="textInput" rows="8" data-i18n-placeholder="textPlaceholder" placeholder="Paste or type the message exactly as you received it."></textarea>
-      </div>
-
-      <div class="tab-panel" id="screenshot-panel">
-        <label class="upload-box" for="imageInput">
-          <span class="upload-icon">🖼</span>
-          <strong data-i18n="uploadTitle">Choose a screenshot</strong>
-          <span data-i18n="uploadText">The image is downscaled and OCR runs in your browser.</span>
-          <input id="imageInput" type="file" accept="image/*">
-        </label>
-        <div id="ocrStatus" class="notice" hidden></div>
-        <img id="preview" alt="" hidden>
-        <div id="ocrText" class="transcript" aria-live="polite"></div>
-      </div>
-
-      <div class="demo-wrap">
-        <div class="demo-title" data-i18n="tryTitle">Try:</div>
-        <div class="demo-grid">
-          <button class="demo-btn" data-demo="1">1 · <span data-i18n="demo1">School-fee rumour</span></button>
-          <button class="demo-btn" data-demo="2">2 · <span data-i18n="demo2">County bursary</span></button>
-          <button class="demo-btn" data-demo="3">3 · <span data-i18n="demo3">Fake tender</span></button>
-          <button class="demo-btn" data-demo="4">4 · <span data-i18n="demo4">Election date</span></button>
-          <button class="demo-btn" data-demo="5">5 · <span data-i18n="demo5">Fake voter SMS</span></button>
+        <div class="hero-tags">
+          <span class="tag" data-i18n="tagFree">Free to use</span>
+          <span class="tag" data-i18n="tagLangs">English · Kiswahili · Sheng</span>
+          <span class="tag" data-i18n="tagHonest">Never guesses</span>
         </div>
       </div>
 
-      <button id="checkBtn" class="primary-btn" type="button" data-i18n="checkBtn">Check this information</button>
-    </section>
-
-    <section id="results" hidden>
-      <div id="safetyBanner" class="safety-banner" hidden></div>
-      <div id="progressCard" class="progress-card card" hidden>
-        <h2 data-i18n="checkingTitle">Checking the message</h2>
-        <ol id="progressList"></ol>
+      <div class="hero-wave" aria-hidden="true">
+        <div class="wave-card">
+          <div class="wave-top">
+            <span class="dot-live"></span>
+            <span data-i18n="listening">Listening</span>
+          </div>
+          <div class="wave" id="heroWave"></div>
+          <p class="wave-caption" data-i18n="waveCaption">Voice notes, forwarded texts, screenshots</p>
+        </div>
       </div>
-      <div id="verdicts"></div>
-      <div id="shareCard" class="share-card card" hidden></div>
-    </section>
-  </main>
+    </div>
 
-  <footer class="site-footer">
-    <p data-i18n="footer">VeriVoice is an assistant, never an oracle. Verdicts are evidence summaries with confidence levels — when evidence is thin, it says so. This proof of concept runs fully in your browser with a demo evidence base covering the demo scenarios; the production design uses AI reconciliation against live, named sources. No data is retained.</p>
-  </footer>
+    <div class="wrap">
+      <section class="check-card" aria-labelledby="checkLabel">
+        <h2 class="sr-only" id="checkLabel">Check a message</h2>
 
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js"></script>
+        <div class="tabs" role="tablist" aria-label="Input type">
+          <button class="tab is-active" role="tab" aria-selected="true" data-tab="text" id="tab-text">
+            <span class="tab-ico" aria-hidden="true">⌨</span> <span data-i18n="tabText">Text</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="voice" id="tab-voice">
+            <span class="tab-ico" aria-hidden="true">🎙</span> <span data-i18n="tabVoice">Voice</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="image" id="tab-image">
+            <span class="tab-ico" aria-hidden="true">🖼</span> <span data-i18n="tabImage">Screenshot</span>
+          </button>
+        </div>
+
+        <!-- text -->
+        <div class="panel is-active" data-panel="text">
+          <label class="field-label" for="claimText" data-i18n="textLabel">Paste the message exactly as you received it</label>
+          <textarea id="claimText" rows="5" maxlength="4000" placeholder="e.g. IEBC has announced that the 2027 general election will be held on 9 August 2027." data-i18n-placeholder="textPlaceholder"></textarea>
+          <div class="field-foot">
+            <span id="charCount" class="muted">0 / 4000</span>
+            <button type="button" class="link-btn" id="clearText" data-i18n="clear">Clear</button>
+          </div>
+        </div>
+
+        <!-- voice -->
+        <div class="panel" data-panel="voice">
+          <div class="voice-row">
+            <button type="button" class="mic" id="micBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+              </svg>
+              <span data-i18n="startVoice">Start speaking</span>
+            </button>
+            <div class="voice-wave" id="voiceWave" aria-hidden="true"></div>
+          </div>
+          <p class="muted small" id="voiceHint" data-i18n="voiceHint">Works in Chrome and Edge. Your voice is turned into text in this browser, then checked.</p>
+          <label class="field-label" for="voiceText" data-i18n="transcriptLabel">What we heard</label>
+          <textarea id="voiceText" rows="3" placeholder="Your words appear here as you speak…" data-i18n-placeholder="voicePlaceholder"></textarea>
+        </div>
+
+        <!-- image -->
+        <div class="panel" data-panel="image">
+          <label class="drop" for="imageInput" id="dropZone">
+            <input type="file" id="imageInput" accept="image/*" hidden>
+            <span class="drop-ico" aria-hidden="true">🖼</span>
+            <strong data-i18n="imageTitle">Choose a screenshot</strong>
+            <span class="muted small" data-i18n="imageHint">WhatsApp screenshots work well. The image is only used for this check.</span>
+            <img id="imagePreview" alt="" hidden>
+          </label>
+        </div>
+
+        <div class="check-actions">
+          <button type="button" class="btn btn-primary" id="checkBtn">
+            <span data-i18n="checkCta">Check this message</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="sampleBtn" data-i18n="trySample">Try an example</button>
+        </div>
+
+        <p class="muted small privacy" data-i18n="privacy">We check the message and keep the result on your device. We do not post anything anywhere.</p>
+      </section>
+
+      <!-- progress -->
+      <div class="progress" id="progress" hidden>
+        <ol class="progress-steps" id="progressSteps"></ol>
+      </div>
+
+      <!-- result -->
+      <div id="result" class="result" aria-live="polite"></div>
+
+      <!-- marquee of verdicts -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="view" id="view-history">
+    <div class="wrap narrow">
+      <h1 class="page-title" data-i18n="historyTitle">History</h1>
+      <p class="page-sub" data-i18n="historySub">Checks you have made on this device. Nothing is uploaded anywhere else.</p>
+      <div id="historyList" class="history-list"></div>
+      <button type="button" class="btn btn-ghost" id="clearHistory" data-i18n="clearHistory">Clear history</button>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="view" id="view-how">
+    <div class="wrap narrow">
+      <h1 class="page-title" data-i18n="howTitle">How it works</h1>
+      <p class="page-sub" data-i18n="howSub">Three steps, no account, no charge.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3 data-i18n="how1Title">Send it as you got it</h3>
+          <p data-i18n="how1Body">Paste the text, speak the voice note, or upload the screenshot. Do not clean it up, the exact wording matters.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3 data-i18n="how2Title">We look for real evidence</h3>
+          <p data-i18n="how2Body">VeriVoice searches public sources in English and Kiswahili, then weighs what it finds against the claim.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3 data-i18n="how3Title">You get a straight answer</h3>
+          <p data-i18n="how3Body">One of four verdicts, the sources behind it, and what to do next. Share it back to the group that sent it.</p>
+        </li>
+      </ol>
+
+      <div class="verdict-grid">
+        <div class="verdict-mini v-true"><span class="v-dot"></span><strong data-i18n="verdictTrue">True</strong><span data-i18n="verdictTrueNote">Supported by sources.</span></div>
+        <div class="verdict-mini v-mis"><span class="v-dot"></span><strong data-i18n="verdictMisleading">Misleading</strong><span data-i18n="verdictMisleadingNote">Partly true, missing context.</span></div>
+        <div class="verdict-mini v-false"><span class="v-dot"></span><strong data-i18n="verdictFalse">False</strong><span data-i18n="verdictFalseNote">Contradicted by sources.</span></div>
+        <div class="verdict-mini v-unv"><span class="v-dot"></span><strong data-i18n="verdictUnverified">Unverified</strong><span data-i18n="verdictUnverifiedNote">We could not confirm it.</span></div>
+      </div>
+
+      <div class="note">
+        <h3 data-i18n="honestyTitle">Unverified is not false</h3>
+        <p data-i18n="honestyBody">If we cannot find solid evidence, we say so. That is not the same as saying a claim is a lie, it means treat it carefully until an official source confirms it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="view" id="view-about">
+    <div class="wrap narrow">
+      <h1 class="page-title" data-i18n="aboutTitle">About VeriVoice</h1>
+      <p class="page-sub" data-i18n="aboutSub">A civic information assistant for Kenya.</p>
+
+      <div class="prose">
+        <p data-i18n="about1">In Kenya, the information people act on often arrives as a forwarded message or a voice note, in English, Kiswahili or Sheng. VeriVoice lets anyone check it before they share it.</p>
+        <p data-i18n="about2">Every verdict comes with its sources and a confidence level, so you can judge the answer instead of trusting it blindly.</p>
+      </div>
+
+      <div class="note">
+        <h3 data-i18n="limitsTitle">What it cannot do</h3>
+        <ul class="limits">
+          <li data-i18n="limit1">It reads public sources. A claim about something that happened today may not be covered yet.</li>
+          <li data-i18n="limit2">It does not replace official announcements. For elections, check IEBC. For health, check the Ministry of Health.</li>
+          <li data-i18n="limit3">It will not give medical, legal or safety advice.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand-name">VeriVoice<span class="brand-dot">.</span></span>
+      <p class="muted small" data-i18n="footerTag">Check it before you share it.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#how" data-i18n="howTitle">How it works</a>
+      <a href="#about" data-i18n="aboutTitle">About VeriVoice</a>
+      <button type="button" class="link-btn" id="installBtn" hidden data-i18n="install">Install app</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
