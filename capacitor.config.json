@@ -1,0 +1,12 @@
+{
+  "appId": "com.verivoice.app",
+  "appName": "VeriVoice",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
