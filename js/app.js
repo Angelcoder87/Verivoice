@@ -356,6 +356,8 @@ async function runCheck() {
       summary: data.summary,
       claims: data.claims || [],
       evidence: data.evidence || [],
+      sourcesUsed: data.sourcesUsed || (data.evidence || []).length,
+      searchedQueries: data.searchedQueries || [],
       nextSteps: data.nextSteps || [],
       transcript: data.transcript,
       model: data.model,
@@ -396,14 +398,25 @@ function renderResult(record, { animate = true } = {}) {
       <span class="claim-verdict" style="color:${VERDICT_COLOUR[c.verdict] || "#6B5B5F"}">${escapeHtml(t(VERDICT_KEY[c.verdict] || "vUnverified"))}</span>
     </div>`).join("");
 
+  const stamp = (d) => {
+    if (!d) return "";
+    const parsed = new Date(d);
+    return Number.isNaN(parsed.getTime()) ? d : parsed.toLocaleDateString();
+  };
+
+  const trail = (record.searchedQueries || []).length
+    ? `<p class="search-trail">${escapeHtml(t("searchedFor"))}: ${record.searchedQueries
+        .map((q) => `“${escapeHtml(q)}”`).join(" · ")}</p>`
+    : "";
+
   const evidence = (record.evidence || []).length
-    ? `<div class="evidence-rail">${record.evidence.map((e, i) => `
+    ? `${trail}<div class="evidence-rail">${record.evidence.map((e, i) => `
         <div class="source-card" style="animation-delay:${i * 90}ms">
-          <span class="source-meta">${escapeHtml(e.source || "Source")}</span>
+          <span class="source-meta">${escapeHtml(e.publisher || e.source || "Source")}${e.date ? ` · ${escapeHtml(stamp(e.date))}` : ""}</span>
           <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.title)}</a>
           ${e.note ? `<span class="source-note">${escapeHtml(e.note)}</span>` : ""}
         </div>`).join("")}</div>`
-    : `<p class="muted small">${escapeHtml(t("noEvidence"))}</p>`;
+    : `${trail}<p class="muted small">${escapeHtml(t("noEvidence"))}</p>`;
 
   const steps = (record.nextSteps || []).length
     ? `<ul class="steps-list">${record.nextSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`

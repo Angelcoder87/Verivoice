@@ -12,7 +12,7 @@ one of four honest verdicts, with the evidence behind it.
 
 | Part | Status |
 | --- | --- |
-| Verdicts | **Real.** Gemini weighs the claim against evidence retrieved live from Wikipedia (English and Kiswahili) |
+| Verdicts | **Real.** Gemini weighs the claim against live web results (Bing News and Kenya headlines in English and Kiswahili), and cites the publisher with a date |
 | Sources | **Real links.** Every citation is verified against a source the backend actually retrieved, so the app cannot show an invented link |
 | Voice input | Browser speech recognition (Chrome, Edge), English or Kiswahili |
 | Screenshot input | The image is read and checked by the model |

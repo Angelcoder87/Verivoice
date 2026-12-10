@@ -819,3 +819,10 @@ textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .nav a.is-active::after { animation: none; }
 }
+
+/* search transparency */
+.search-trail {
+  font-size: .78rem; color: var(--muted); margin: 0 0 12px;
+  font-family: 'Inter', sans-serif; letter-spacing: .01em;
+}
+.source-card .source-meta { text-transform: none; letter-spacing: .02em; }
