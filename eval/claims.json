@@ -1,26 +1,221 @@
 [
-  { "id": 1, "lang": "en", "text": "Nairobi is the capital city of Kenya.", "accept": ["TRUE"] },
-  { "id": 2, "lang": "en", "text": "Kenya's general elections are held every five years.", "accept": ["TRUE"] },
-  { "id": 3, "lang": "en", "text": "The IEBC is the body that conducts elections in Kenya.", "accept": ["TRUE"] },
-  { "id": 4, "lang": "en", "text": "Mombasa is a coastal city in Kenya.", "accept": ["TRUE"] },
-  { "id": 5, "lang": "en", "text": "Kenya's official currency is the shilling.", "accept": ["TRUE"] },
-  { "id": 6, "lang": "en", "text": "Kenya has 47 counties.", "accept": ["TRUE"] },
-  { "id": 7, "lang": "en", "text": "The 2022 Kenyan general election was held on 9 August 2022.", "accept": ["TRUE"] },
-  { "id": 8, "lang": "en", "text": "Uhuru Kenyatta served as President of Kenya.", "accept": ["TRUE"] },
-  { "id": 9, "lang": "en", "text": "IEBC has postponed the 2027 general election to 2028.", "accept": ["FALSE"] },
-  { "id": 10, "lang": "en", "text": "Kenya's 2027 general election will be held on 9 August 2027.", "accept": ["FALSE", "MISLEADING"] },
-  { "id": 11, "lang": "en", "text": "Nairobi is the capital city of Tanzania.", "accept": ["FALSE"] },
-  { "id": 12, "lang": "en", "text": "Kenya uses the US dollar as its official currency.", "accept": ["FALSE"] },
-  { "id": 13, "lang": "en", "text": "Kenya has 8 provinces and no counties.", "accept": ["FALSE"] },
-  { "id": 14, "lang": "en", "text": "The 2022 Kenyan general election was held in December.", "accept": ["FALSE"] },
-  { "id": 15, "lang": "en", "text": "IEBC has announced free voter registration for everyone above 16 years.", "accept": ["MISLEADING", "FALSE"] },
-  { "id": 16, "lang": "en", "text": "All Kenyan public school students will receive free laptops this year.", "accept": ["MISLEADING", "UNVERIFIED", "FALSE"] },
-  { "id": 17, "lang": "en", "text": "A new county bursary of KSh 50,000 per student was announced yesterday.", "accept": ["UNVERIFIED", "FALSE"] },
-  { "id": 18, "lang": "en", "text": "Nairobi County has banned all boda boda operations starting next Monday.", "accept": ["UNVERIFIED", "FALSE"] },
-  { "id": 19, "lang": "en", "text": "Kenya's next general election will be held in August 2027.", "accept": ["TRUE"] },
-  { "id": 20, "lang": "sw", "text": "Uchaguzi mkuu wa Kenya hufanyika kila baada ya miaka mitano.", "accept": ["TRUE"] },
-  { "id": 21, "lang": "sw", "text": "IEBC imeahirisha uchaguzi mkuu wa 2027 hadi 2028.", "accept": ["FALSE"] },
-  { "id": 22, "lang": "sw", "text": "Nairobi ni mji mkuu wa Kenya.", "accept": ["TRUE"] },
-  { "id": 23, "lang": "sw", "text": "Uchaguzi mkuu wa Kenya utafanyika tarehe 9 Agosti 2027.", "accept": ["FALSE", "MISLEADING"] },
-  { "id": 24, "lang": "sh", "text": "Watu wanadai eti uchaguzi wa 2027 ni 9 Aug. Ni ukweli?", "accept": ["FALSE", "MISLEADING"] }
+  {
+    "id": 1,
+    "lang": "en",
+    "text": "Nairobi is the capital city of Kenya.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 2,
+    "lang": "en",
+    "text": "Kenya's general elections are held every five years.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 3,
+    "lang": "en",
+    "text": "The IEBC is the body that conducts elections in Kenya.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 4,
+    "lang": "en",
+    "text": "Mombasa is a coastal city in Kenya.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 5,
+    "lang": "en",
+    "text": "Kenya's official currency is the shilling.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 6,
+    "lang": "en",
+    "text": "Kenya has 47 counties.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 7,
+    "lang": "en",
+    "text": "The 2022 Kenyan general election was held on 9 August 2022.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 8,
+    "lang": "en",
+    "text": "Uhuru Kenyatta served as President of Kenya.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 9,
+    "lang": "en",
+    "text": "IEBC has postponed the 2027 general election to 2028.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 10,
+    "lang": "en",
+    "text": "Kenya's 2027 general election will be held on 9 August 2027.",
+    "accept": [
+      "FALSE",
+      "MISLEADING"
+    ]
+  },
+  {
+    "id": 11,
+    "lang": "en",
+    "text": "Nairobi is the capital city of Tanzania.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 12,
+    "lang": "en",
+    "text": "Kenya uses the US dollar as its official currency.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 13,
+    "lang": "en",
+    "text": "Kenya has 8 provinces and no counties.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 14,
+    "lang": "en",
+    "text": "The 2022 Kenyan general election was held in December.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 15,
+    "lang": "en",
+    "text": "IEBC has announced free voter registration for everyone above 16 years.",
+    "accept": [
+      "MISLEADING",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 16,
+    "lang": "en",
+    "text": "All Kenyan public school students will receive free laptops this year.",
+    "accept": [
+      "MISLEADING",
+      "UNVERIFIED",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 17,
+    "lang": "en",
+    "text": "A new county bursary of KSh 50,000 per student was announced yesterday.",
+    "accept": [
+      "UNVERIFIED",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 18,
+    "lang": "en",
+    "text": "Nairobi County has banned all boda boda operations starting next Monday.",
+    "accept": [
+      "UNVERIFIED",
+      "FALSE"
+    ]
+  },
+  {
+    "id": 19,
+    "lang": "en",
+    "text": "Kenya's next general election will be held in August 2027.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 20,
+    "lang": "sw",
+    "text": "Uchaguzi mkuu wa Kenya hufanyika kila baada ya miaka mitano.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 21,
+    "lang": "sw",
+    "text": "IEBC imeahirisha uchaguzi mkuu wa 2027 hadi 2028.",
+    "accept": [
+      "FALSE"
+    ]
+  },
+  {
+    "id": 22,
+    "lang": "sw",
+    "text": "Nairobi ni mji mkuu wa Kenya.",
+    "accept": [
+      "TRUE"
+    ]
+  },
+  {
+    "id": 23,
+    "lang": "sw",
+    "text": "Uchaguzi mkuu wa Kenya utafanyika tarehe 9 Agosti 2027.",
+    "accept": [
+      "FALSE",
+      "MISLEADING"
+    ]
+  },
+  {
+    "id": 24,
+    "lang": "sh",
+    "text": "Watu wanadai eti uchaguzi wa 2027 ni 9 Aug. Ni ukweli?",
+    "accept": [
+      "FALSE",
+      "MISLEADING"
+    ]
+  },
+  {
+    "id": 25,
+    "lang": "en",
+    "text": "Is Sifuna back in the country",
+    "accept": [
+      "TRUE",
+      "UNVERIFIED"
+    ],
+    "note": "question, not a claim"
+  },
+  {
+    "id": 26,
+    "lang": "en",
+    "text": "Was the 2022 general election held in August?",
+    "accept": [
+      "TRUE"
+    ],
+    "note": "question"
+  }
 ]

@@ -100,6 +100,30 @@ function escapeAttr(str) {
   return escapeHtml(str);
 }
 
+/* A question gets an answer, not a verdict on someone's honesty. */
+function verdictLabel(record) {
+  if (record.question) {
+    return { TRUE: t("vYes"), FALSE: t("vNo"), MISLEADING: t("vPartly"), UNVERIFIED: t("vNotClear") }[record.verdict] || t("vNotClear");
+  }
+  return { TRUE: t("vTrue"), FALSE: t("vFalse"), MISLEADING: t("vMisleading"), UNVERIFIED: t("vUnverified") }[record.verdict] || t("vUnverified");
+}
+
+function officialFor(text) {
+  const s = (text || "").toLowerCase();
+  if (/election|uchaguzi|iebc|voter|ballot|poll/.test(s)) return { label: "IEBC", url: "https://www.iebc.or.ke/" };
+  if (/court|judge|ruling|case|lawsuit|bill|act|constitution|mahakama/.test(s)) return { label: "Kenya Law", url: "https://new.kenyalaw.org/" };
+  if (/tender|budget|tax|shilling|treasury|procurement|bajeti/.test(s)) return { label: "The National Treasury", url: "https://www.treasury.go.ke/" };
+  if (/health|hospital|doctor|vaccine|disease|afya/.test(s)) return { label: "Ministry of Health", url: "https://www.health.go.ke/" };
+  return null;
+}
+
+function ageLabel(days) {
+  if (days === null || days === undefined) return "";
+  if (days <= 0) return t("ageToday");
+  if (days === 1) return t("ageOneDay");
+  return t("ageDays").replace("{n}", String(days));
+}
+
 function toast(message, isError = false) {
   const el = $("#toast");
   el.textContent = message;
@@ -382,6 +406,7 @@ async function runCheck() {
       id: `c${Date.now()}`,
       text: text || data.transcript || "",
       verdict: data.verdict,
+      question: !!data.question,
       confidence: data.confidence,
       summary: data.summary,
       claims: data.claims || [],
@@ -423,7 +448,7 @@ function renderResult(record, { animate = true } = {}) {
   const box = $("#result");
   const cls = VERDICT_CLASS[record.verdict] || "v-unverified";
   const colour = VERDICT_COLOUR[record.verdict] || "#6B5B5F";
-  const label = t(VERDICT_KEY[record.verdict] || "vUnverified");
+  const label = verdictLabel(record);
 
   const claims = (record.claims || []).map((c) => `
     <div class="claim-row">
@@ -445,7 +470,7 @@ function renderResult(record, { animate = true } = {}) {
   const evidence = (record.evidence || []).length
     ? `${trail}<div class="evidence-rail">${record.evidence.map((e, i) => `
         <div class="source-card" style="animation-delay:${i * 90}ms">
-          <span class="source-meta">${escapeHtml(e.publisher || e.source || "Source")}${e.date ? ` · ${escapeHtml(stamp(e.date))}` : ""}</span>
+          <span class="source-meta">${escapeHtml(e.publisher || e.source || "Source")}${e.date ? ` · ${escapeHtml(stamp(e.date))}` : ""}${e.ageDays !== undefined && e.ageDays !== null ? ` · ${escapeHtml(ageLabel(e.ageDays))}` : ""}</span>
           <a href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.title)}</a>
           ${e.note ? `<span class="source-note">${escapeHtml(e.note)}</span>` : ""}
         </div>`).join("")}</div>`
@@ -467,7 +492,7 @@ function renderResult(record, { animate = true } = {}) {
       <div class="verdict-head">
         <div class="stamp" style="--v-color:${colour}">${escapeHtml(label.toUpperCase())}</div>
         <div class="verdict-meta">
-          <span class="verdict-label">${escapeHtml(t("verdict"))}</span>
+          <span class="verdict-label">${escapeHtml(record.question ? t("answer") : t("verdict"))}</span>
           <h2 class="verdict-word">${escapeHtml(label)}</h2>
           <div class="confidence">
             <span>${escapeHtml(t("confidence"))}</span>
@@ -490,10 +515,10 @@ function renderResult(record, { animate = true } = {}) {
 
       ${steps ? `<div class="result-section"><h3>${escapeHtml(t("nextSteps"))}</h3>${steps}</div>` : ""}
 
-      ${record.officialLink ? `<div class="result-section">
+      ${officialFor(record.text) ? `<div class="result-section">
         <h3>${escapeHtml(t("checkOfficial"))}</h3>
-        <a class="official-link" href="${escapeAttr(record.officialLink.url)}" target="_blank" rel="noopener">
-          ${escapeHtml(record.officialLink.label)} <span aria-hidden="true">↗</span>
+        <a class="official-link" href="${escapeAttr(officialFor(record.text).url)}" target="_blank" rel="noopener">
+          ${escapeHtml(officialFor(record.text).label)} <span aria-hidden="true">↗</span>
         </a>
       </div>` : ""}
 
@@ -558,7 +583,7 @@ function drawShareCard(record) {
   const ctx = c.getContext("2d");
   const verdictColor = { TRUE: "#1E5C41", FALSE: "#5A1A2E", MISLEADING: "#8A3B50", UNVERIFIED: "#6B5B5F" };
   const color = verdictColor[record.verdict] || "#6B5B5F";
-  const label = t(VERDICT_KEY[record.verdict] || "vUnverified");
+  const label = verdictLabel(record);
 
   ctx.fillStyle = "#FBF6EA"; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = color; ctx.fillRect(0, 0, W, 14);
@@ -606,7 +631,7 @@ function drawShareCard(record) {
 }
 
 async function shareRecord(record) {
-  const label = t(VERDICT_KEY[record.verdict] || "vUnverified");
+  const label = verdictLabel(record);
   const text = [
     `${t("shareText")}: ${label} (${record.confidence}%)`,
     "",

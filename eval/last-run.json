@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-10T12:21:52.345Z",
+  "at": "2026-12-10T12:34:17.395Z",
   "correct": 23,
-  "total": 24,
+  "total": 26,
   "rows": [
     {
       "id": 1,
@@ -15,7 +15,7 @@
       "confidence": 100,
       "cited": 2,
       "read": 3,
-      "ms": 3631,
+      "ms": 2714,
       "error": null
     },
     {
@@ -28,9 +28,9 @@
       "got": "TRUE",
       "correct": true,
       "confidence": 95,
-      "cited": 2,
-      "read": 3,
-      "ms": 10769,
+      "cited": 1,
+      "read": 2,
+      "ms": 2101,
       "error": null
     },
     {
@@ -42,10 +42,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 98,
-      "cited": 2,
+      "confidence": 99,
+      "cited": 1,
       "read": 3,
-      "ms": 5447,
+      "ms": 6610,
       "error": null
     },
     {
@@ -57,10 +57,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 100,
+      "confidence": 95,
       "cited": 2,
-      "read": 2,
-      "ms": 29146,
+      "read": 3,
+      "ms": 2780,
       "error": null
     },
     {
@@ -72,10 +72,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 99,
+      "confidence": 95,
       "cited": 1,
       "read": 1,
-      "ms": 8880,
+      "ms": 19974,
       "error": null
     },
     {
@@ -88,9 +88,9 @@
       "got": "TRUE",
       "correct": true,
       "confidence": 100,
-      "cited": 1,
-      "read": 3,
-      "ms": 7347,
+      "cited": 2,
+      "read": 1,
+      "ms": 4211,
       "error": null
     },
     {
@@ -103,9 +103,9 @@
       "got": "TRUE",
       "correct": true,
       "confidence": 95,
-      "cited": 0,
-      "read": 0,
-      "ms": 5693,
+      "cited": 2,
+      "read": 1,
+      "ms": 2033,
       "error": null
     },
     {
@@ -120,7 +120,7 @@
       "confidence": 100,
       "cited": 2,
       "read": 2,
-      "ms": 19111,
+      "ms": 3018,
       "error": null
     },
     {
@@ -130,13 +130,11 @@
       "expected": [
         "FALSE"
       ],
-      "got": "FALSE",
-      "correct": true,
-      "confidence": 99,
-      "cited": 2,
-      "read": 1,
-      "ms": 12452,
-      "error": null
+      "got": "ERROR",
+      "correct": false,
+      "cited": 0,
+      "ms": 2758,
+      "error": "The checker is busy right now. Try again in a moment."
     },
     {
       "id": 10,
@@ -146,12 +144,12 @@
         "FALSE",
         "MISLEADING"
       ],
-      "got": "TRUE",
-      "correct": false,
-      "confidence": 95,
-      "cited": 2,
-      "read": 2,
-      "ms": 3140,
+      "got": "FALSE",
+      "correct": true,
+      "confidence": 90,
+      "cited": 1,
+      "read": 1,
+      "ms": 2251,
       "error": null
     },
     {
@@ -165,8 +163,8 @@
       "correct": true,
       "confidence": 100,
       "cited": 1,
-      "read": 1,
-      "ms": 3476,
+      "read": 0,
+      "ms": 1610,
       "error": null
     },
     {
@@ -178,10 +176,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 99,
-      "cited": 3,
-      "read": 1,
-      "ms": 3983,
+      "confidence": 95,
+      "cited": 1,
+      "read": 0,
+      "ms": 1993,
       "error": null
     },
     {
@@ -193,10 +191,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 99,
+      "confidence": 95,
       "cited": 1,
       "read": 2,
-      "ms": 3090,
+      "ms": 9045,
       "error": null
     },
     {
@@ -208,10 +206,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 95,
+      "confidence": 100,
       "cited": 0,
-      "read": 1,
-      "ms": 10590,
+      "read": 0,
+      "ms": 1407,
       "error": null
     },
     {
@@ -224,10 +222,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 95,
+      "confidence": 90,
       "cited": 1,
-      "read": 2,
-      "ms": 22803,
+      "read": 1,
+      "ms": 5537,
       "error": null
     },
     {
@@ -241,10 +239,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 90,
+      "confidence": 95,
       "cited": 2,
       "read": 2,
-      "ms": 7427,
+      "ms": 2771,
       "error": null
     },
     {
@@ -255,12 +253,12 @@
         "UNVERIFIED",
         "FALSE"
       ],
-      "got": "FALSE",
+      "got": "UNVERIFIED",
       "correct": true,
       "confidence": 90,
-      "cited": 1,
-      "read": 1,
-      "ms": 3007,
+      "cited": 0,
+      "read": 0,
+      "ms": 1815,
       "error": null
     },
     {
@@ -271,12 +269,12 @@
         "UNVERIFIED",
         "FALSE"
       ],
-      "got": "FALSE",
+      "got": "UNVERIFIED",
       "correct": true,
-      "confidence": 95,
+      "confidence": 85,
       "cited": 0,
-      "read": 3,
-      "ms": 2175,
+      "read": 2,
+      "ms": 3097,
       "error": null
     },
     {
@@ -288,10 +286,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 98,
+      "confidence": 99,
       "cited": 2,
       "read": 1,
-      "ms": 2785,
+      "ms": 2454,
       "error": null
     },
     {
@@ -303,10 +301,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 98,
-      "cited": 2,
+      "confidence": 95,
+      "cited": 0,
       "read": 3,
-      "ms": 4774,
+      "ms": 2515,
       "error": null
     },
     {
@@ -318,10 +316,10 @@
       ],
       "got": "FALSE",
       "correct": true,
-      "confidence": 99,
-      "cited": 2,
-      "read": 2,
-      "ms": 19802,
+      "confidence": 95,
+      "cited": 1,
+      "read": 1,
+      "ms": 11297,
       "error": null
     },
     {
@@ -333,10 +331,10 @@
       ],
       "got": "TRUE",
       "correct": true,
-      "confidence": 99,
-      "cited": 3,
+      "confidence": 95,
+      "cited": 1,
       "read": 3,
-      "ms": 6468,
+      "ms": 3624,
       "error": null
     },
     {
@@ -352,7 +350,7 @@
       "confidence": 95,
       "cited": 1,
       "read": 3,
-      "ms": 4315,
+      "ms": 2849,
       "error": null
     },
     {
@@ -363,12 +361,43 @@
         "FALSE",
         "MISLEADING"
       ],
-      "got": "FALSE",
+      "got": "UNVERIFIED",
+      "correct": false,
+      "confidence": 50,
+      "cited": 1,
+      "read": 0,
+      "ms": 3590,
+      "error": null
+    },
+    {
+      "id": 25,
+      "lang": "en",
+      "text": "Is Sifuna back in the country",
+      "expected": [
+        "TRUE",
+        "UNVERIFIED"
+      ],
+      "got": "TRUE",
       "correct": true,
       "confidence": 95,
       "cited": 1,
+      "read": 2,
+      "ms": 201,
+      "error": null
+    },
+    {
+      "id": 26,
+      "lang": "en",
+      "text": "Was the 2022 general election held in August?",
+      "expected": [
+        "TRUE"
+      ],
+      "got": "UNVERIFIED",
+      "correct": false,
+      "confidence": 50,
+      "cited": 0,
       "read": 3,
-      "ms": 3637,
+      "ms": 3226,
       "error": null
     }
   ]
