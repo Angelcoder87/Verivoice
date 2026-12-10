@@ -826,3 +826,45 @@ textarea:focus {
   font-family: 'Inter', sans-serif; letter-spacing: .01em;
 }
 .source-card .source-meta { text-transform: none; letter-spacing: .02em; }
+
+/* ---------------- voice note, official source, share card ---------------- */
+
+.drop-slim {
+  margin-top: 14px;
+  padding: 18px;
+  border-style: dashed;
+}
+.drop-slim.has-file { border-color: var(--green); background: rgba(30, 92, 65, .05); }
+.drop-slim audio { width: 100%; margin-top: 10px; }
+
+.official-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s var(--ease-out), transform .2s var(--ease-out);
+}
+.official-link:hover { background: rgba(30, 92, 65, .08); transform: translateY(-2px); }
+
+.read-count {
+  font-family: 'Inter', sans-serif;
+  font-size: .66rem;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: var(--green);
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.disagree-note {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--bordeaux-tint);
+  background: var(--cream-raised);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: .92rem;
+  color: var(--bordeaux-deep);
+}

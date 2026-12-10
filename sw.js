@@ -1,7 +1,7 @@
 /* VeriVoice service worker — makes the app installable and usable offline.
    The verification API is never cached: a verdict must always be fresh. */
 
-const CACHE = "verivoice-v2";
+const CACHE = "verivoice-v3";
 const SHELL = [
   "./",
   "./index.html",
@@ -33,22 +33,19 @@ self.addEventListener("fetch", (event) => {
 
   // Never cache the checking service.
   if (url.hostname.endsWith("base44.app") || request.method !== "GET") return;
+  if (url.origin !== self.location.origin) return;
 
-  // Same-origin shell: cache first, refresh in the background.
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const network = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const copy = response.clone();
-              caches.open(CACHE).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached);
-        return cached || network;
-      }),
-    );
-  }
+  // Network first, so a deploy is picked up immediately; cache keeps it
+  // working offline.
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request).then((cached) => cached || caches.match("./index.html"))),
+  );
 });

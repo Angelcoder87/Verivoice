@@ -116,6 +116,13 @@
           <p class="muted small" id="voiceHint" data-i18n="voiceHint">Works in Chrome and Edge. Your voice is turned into text in this browser, then checked.</p>
           <label class="field-label" for="voiceText" data-i18n="transcriptLabel">What we heard</label>
           <textarea id="voiceText" rows="3" placeholder="Your words appear here as you speak…" data-i18n-placeholder="voicePlaceholder"></textarea>
+          <label class="drop drop-slim" for="audioInput" id="audioZone">
+            <input type="file" id="audioInput" accept="audio/*" hidden>
+            <span class="drop-ico" aria-hidden="true">🎙</span>
+            <strong data-i18n="audioTitle">Or upload a voice note</strong>
+            <span class="muted small" data-i18n="audioHint">A WhatsApp voice note (.ogg), .mp3 or .m4a up to 5 MB. We transcribe it, then check it.</span>
+            <audio id="audioPreview" controls hidden></audio>
+          </label>
         </div>
 
         <!-- image -->

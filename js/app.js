@@ -9,7 +9,8 @@ const LANG_KEY = "verivoice-lang";
 const state = {
   lang: localStorage.getItem(LANG_KEY) || "en",
   tab: "text",
-  image: null,          // { base64, mimeType, name }
+  image: null,
+  audio: null,          // { base64, mimeType, name }
   busy: false,
   last: null,
   recognition: null,
@@ -93,6 +94,10 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str);
 }
 
 function toast(message, isError = false) {
@@ -233,6 +238,26 @@ function setupVoice() {
 /* ---------------- image ---------------- */
 
 function setupImage() {
+  const audioInput = $("#audioInput");
+  if (audioInput) {
+    audioInput.addEventListener("change", () => {
+      const file = audioInput.files?.[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { toast(t("errTooBig"), true); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        state.audio = { base64: dataUrl.split(",")[1] || "", mimeType: file.type || "audio/ogg" };
+        const preview = $("#audioPreview");
+        if (preview) { preview.src = dataUrl; preview.hidden = false; }
+        const zone = $("#audioZone");
+        if (zone) zone.classList.add("has-file");
+        toast(t("audioReady"));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   const input = $("#imageInput");
   const zone = $("#dropZone");
   const preview = $("#imagePreview");
@@ -313,8 +338,9 @@ async function runCheck() {
 
   const text = state.tab === "voice" ? $("#voiceText").value.trim() : $("#claimText").value.trim();
   const hasImage = state.tab === "image" && state.image;
+  const hasAudio = state.tab === "voice" && state.audio;
 
-  if (!text && !hasImage) {
+  if (!text && !hasImage && !hasAudio) {
     toast(t("errEmpty"), true);
     (state.tab === "voice" ? $("#voiceText") : $("#claimText")).focus();
     return;
@@ -333,6 +359,10 @@ async function runCheck() {
   if (hasImage) {
     payload.imageBase64 = state.image.base64;
     payload.mimeType = state.image.mimeType;
+  }
+  if (hasAudio) {
+    payload.audioBase64 = state.audio.base64;
+    payload.mimeType = state.audio.mimeType;
   }
 
   try {
@@ -357,6 +387,9 @@ async function runCheck() {
       claims: data.claims || [],
       evidence: data.evidence || [],
       sourcesUsed: data.sourcesUsed || (data.evidence || []).length,
+      sourcesRead: data.sourcesRead || 0,
+      sourcesDisagree: Boolean(data.sourcesDisagree),
+      officialLink: data.officialLink || null,
       searchedQueries: data.searchedQueries || [],
       nextSteps: data.nextSteps || [],
       transcript: data.transcript,
@@ -451,11 +484,20 @@ function renderResult(record, { animate = true } = {}) {
       ${claims ? `<div class="result-section"><h3>${escapeHtml(t("claims"))}</h3>${claims}</div>` : ""}
 
       <div class="result-section">
-        <h3>${escapeHtml(t("evidence"))}</h3>
+        <h3>${escapeHtml(t("evidence"))}${record.sourcesRead ? ` <span class="read-count">${escapeHtml(t("readFull").replace("{n}", String(record.sourcesRead)))}</span>` : ""}</h3>
         ${evidence}
       </div>
 
       ${steps ? `<div class="result-section"><h3>${escapeHtml(t("nextSteps"))}</h3>${steps}</div>` : ""}
+
+      ${record.officialLink ? `<div class="result-section">
+        <h3>${escapeHtml(t("checkOfficial"))}</h3>
+        <a class="official-link" href="${escapeAttr(record.officialLink.url)}" target="_blank" rel="noopener">
+          ${escapeHtml(record.officialLink.label)} <span aria-hidden="true">↗</span>
+        </a>
+      </div>` : ""}
+
+      ${record.sourcesDisagree ? `<p class="disagree-note">${escapeHtml(t("sourcesDisagree"))}</p>` : ""}
 
       <div class="result-actions">
         <button type="button" class="btn btn-primary" data-action="share">${escapeHtml(t("share"))}</button>
@@ -496,9 +538,76 @@ function renderResult(record, { animate = true } = {}) {
   });
 }
 
-function shareRecord(record) {
+function wrapText(ctx, text, maxWidth) {
+  const words = String(text || "").split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const test = line ? line + " " + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawShareCard(record) {
+  const W = 1080, H = 1350;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  const verdictColor = { TRUE: "#1E5C41", FALSE: "#5A1A2E", MISLEADING: "#8A3B50", UNVERIFIED: "#6B5B5F" };
+  const color = verdictColor[record.verdict] || "#6B5B5F";
   const label = t(VERDICT_KEY[record.verdict] || "vUnverified");
-  const lines = [
+
+  ctx.fillStyle = "#FBF6EA"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = color; ctx.fillRect(0, 0, W, 14);
+
+  ctx.fillStyle = "#5A1A2E";
+  ctx.font = "600 34px Georgia, serif";
+  ctx.fillText("VeriVoice", 64, 92);
+  ctx.fillStyle = "#6B5B5F";
+  ctx.font = "24px Inter, sans-serif";
+  ctx.fillText(t("tagline") || "check it before you share it.", 64, 130);
+
+  ctx.fillStyle = color;
+  ctx.font = "700 108px Georgia, serif";
+  ctx.fillText(label, 64, 290);
+  ctx.font = "600 30px Inter, sans-serif";
+  ctx.fillStyle = "#6B5B5F";
+  ctx.fillText(`${record.confidence}% ` + t("confidence"), 64, 344);
+
+  ctx.fillStyle = "#3E0F1F";
+  ctx.font = "34px Inter, sans-serif";
+  const lines = wrapText(ctx, record.summary || "", W - 128).slice(0, 7);
+  lines.forEach((ln, i) => ctx.fillText(ln, 64, 430 + i * 50));
+
+  let y = 430 + lines.length * 50 + 50;
+  const sources = (record.evidence || []).slice(0, 3);
+  if (sources.length) {
+    ctx.fillStyle = "#1E5C41";
+    ctx.font = "600 26px Inter, sans-serif";
+    ctx.fillText(t("evidence").toUpperCase(), 64, y);
+    y += 44;
+    ctx.fillStyle = "#3E0F1F";
+    ctx.font = "26px Inter, sans-serif";
+    sources.forEach((s) => {
+      const pub = (s.publisher || "") + (s.date ? " · " + String(s.date).slice(5, 16) : "");
+      wrapText(ctx, "• " + (s.title || ""), W - 128).slice(0, 2).forEach((ln) => { ctx.fillText(ln, 64, y); y += 36; });
+      ctx.fillStyle = "#6B5B5F"; ctx.fillText(pub, 88, y); ctx.fillStyle = "#3E0F1F"; y += 48;
+    });
+  }
+
+  ctx.fillStyle = "#6B5B5F";
+  ctx.font = "24px Inter, sans-serif";
+  ctx.fillText("verivoice · " + new Date(record.at || Date.now()).toLocaleDateString(), 64, H - 60);
+  ctx.fillStyle = color; ctx.fillRect(0, H - 14, W, 14);
+  return c;
+}
+
+async function shareRecord(record) {
+  const label = t(VERDICT_KEY[record.verdict] || "vUnverified");
+  const text = [
     `${t("shareText")}: ${label} (${record.confidence}%)`,
     "",
     record.summary,
@@ -506,9 +615,27 @@ function shareRecord(record) {
     ...(record.evidence || []).slice(0, 2).map((e) => `• ${e.title}: ${e.url}`),
     "",
     "VeriVoice · check it before you share it.",
-  ];
-  const url = `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
-  window.open(url, "_blank", "noopener");
+  ].join("\n");
+
+  try {
+    const canvas = drawShareCard(record);
+    const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+    if (blob) {
+      const file = new File([blob], "verivoice.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "verivoice-verdict.png"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast(t("cardSaved"));
+      return;
+    }
+  } catch { /* fall through to text share */ }
+
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 }
 
 /* ---------------- history ---------------- */
